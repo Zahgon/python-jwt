@@ -83,7 +83,7 @@ class HMACAlgorithm(AbstractSigningAlgorithm):
         return key
 
     def _sign(self, message: bytes, key: bytes) -> bytes:
-        return hmac.new(key, message, self.hash_fun).digest()
+        pass
 
     def sign(self, message: bytes, key: Optional[AbstractJWKBase]) -> bytes:
         key = self._check_key(key)

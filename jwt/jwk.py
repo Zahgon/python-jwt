@@ -105,7 +105,7 @@ class OctetJWK(AbstractJWKBase):
         return "oct"
 
     def get_kid(self):
-        return self.kid
+        pass
 
     def is_sign_key(self) -> bool:
         return True
@@ -122,14 +122,7 @@ class OctetJWK(AbstractJWKBase):
         return hmac.compare_digest(signature, signer(message, self.key))
 
     def to_dict(self, public_only=True):
-        dct = {
-            "kty": "oct",
-            "k": b64encode(self.key),
-        }
-        dct.update(self.options)
-        if self.kid:
-            dct["kid"] = self.kid
-        return dct
+        pass
 
     @classmethod
     def from_dict(cls, dct):
@@ -202,45 +195,10 @@ class RSAJWK(AbstractJWKBase):
         return "RSA"
 
     def get_kid(self):
-        return self.options.get("kid")
+        pass
 
     def to_dict(self, public_only=True):
-        dct = {
-            "kty": "RSA",
-        }
-        dct.update(self.options)
-
-        if isinstance(self.keyobj, RSAPrivateKey):
-            priv_numbers = self.keyobj.private_numbers()
-            pub_numbers = priv_numbers.public_numbers
-            dct.update(
-                {
-                    "e": uint_b64encode(pub_numbers.e),
-                    "n": uint_b64encode(pub_numbers.n),
-                }
-            )
-            if not public_only:
-                dct.update(
-                    {
-                        "e": uint_b64encode(pub_numbers.e),
-                        "n": uint_b64encode(pub_numbers.n),
-                        "d": uint_b64encode(priv_numbers.d),
-                        "p": uint_b64encode(priv_numbers.p),
-                        "q": uint_b64encode(priv_numbers.q),
-                        "dp": uint_b64encode(priv_numbers.dmp1),
-                        "dq": uint_b64encode(priv_numbers.dmq1),
-                        "qi": uint_b64encode(priv_numbers.iqmp),
-                    }
-                )
-            return dct
-        pub_numbers = self.keyobj.public_numbers()
-        dct.update(
-            {
-                "e": uint_b64encode(pub_numbers.e),
-                "n": uint_b64encode(pub_numbers.n),
-            }
-        )
-        return dct
+        pass
 
     @classmethod
     def from_dict(cls, dct):
@@ -339,13 +297,7 @@ def jwk_from_bytes_argument_conversion(func: _C) -> _C:
     @wraps(func)
     def wrapper(content, loader, **kwargs):
         # now convert it to a Callable if it's a string
-        if isinstance(loader, str):
-            loader = getattr(serialization_module, loader)
-
-        if kwargs.get("options") is None:
-            kwargs["options"] = {}
-
-        return func(content, loader, **kwargs)
+        pass
 
     return wrapper  # type: ignore[return-value]
 

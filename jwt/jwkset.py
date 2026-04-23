@@ -35,22 +35,10 @@ class JWKSet(UserListBase):
         # they have different "kty" (key type) values but are considered to be
         # equivalent alternatives by the application using them.)
 
-        if kid and kty:
-            return [
-                key
-                for key in self.data
-                if key.get_kty() == kty and key.get_kid() == kid
-            ]
-        if kid:
-            return [key for key in self.data if key.get_kid() == kid]
-        if kty:
-            return [key for key in self.data if key.get_kty() == kty]
-
-        return self.data.copy()
+        pass
 
     def to_dict(self, public_only=True):
-        keys = [key.to_dict(public_only=public_only) for key in self.data]
-        return {"keys": keys}
+        pass
 
     @classmethod
     def from_dict(cls, dct):
